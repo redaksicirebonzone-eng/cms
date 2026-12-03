@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ruang Redaksi CirebonZone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f172a;
+    --crimson: #b91c1c;
+    --paper: #f7f8fa;
+    --white: #ffffff;
+    --line: #dfe3ea;
+    --muted: #5b6678;
+    --live: #166534;
+    --draft: #8a5a00;
+    --sched: #1d4ed8;
+    --font: 'Carlito', Calibri, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 18px; }
+  body { margin: 0; background: var(--paper); color: var(--navy); font-family: var(--font); line-height: 1.5; }
+  button, input, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--crimson); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .wordmark { font-weight: 700; font-size: 1.55rem; letter-spacing: -0.01em; line-height: 1; }
+  .wordmark span { color: var(--crimson); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--navy); background: var(--navy); color: #fff; font-weight: 700; }
+  .btn:hover { background: #1e293b; }
+  .btn.primary { background: var(--crimson); border-color: var(--crimson); }
+  .btn.primary:hover { background: #991b1b; }
+  .btn.ghost { background: transparent; color: var(--navy); border-color: var(--line); font-weight: 400; min-height: 38px; padding: 0 14px; }
+  .btn.ghost:hover { border-color: var(--navy); background: transparent; }
+  .btn.small { min-height: 32px; padding: 0 12px; font-size: 0.85rem; }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+
+  /* ---------- Masuk ---------- */
+  .gate { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  .gate-box { width: 100%; max-width: 440px; }
+  .gate-box .wordmark { font-size: 2.4rem; }
+  .gate-box h1 { font-size: 1.35rem; margin: 18px 0 6px; }
+  .gate-box p { color: var(--muted); margin: 0 0 26px; }
+  .notice { margin-top: 18px; padding: 12px 14px; border-left: 4px solid var(--crimson); background: #fdecec; font-size: 0.92rem; }
+
+  /* ---------- Kerangka ---------- */
+  .bar { background: var(--white); border-bottom: 1px solid var(--line); }
+  .bar-in { max-width: 980px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .bar-user { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 0.9rem; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
+  .status-line { color: var(--muted); font-size: 0.92rem; margin: 0 0 22px; }
+  .status-line b { color: var(--navy); }
+
+  /* ---------- Daftar artikel ---------- */
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+  .head h1 { font-size: 1.7rem; margin: 0; line-height: 1.1; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab { border: 0; background: transparent; padding: 7px 12px; border-radius: 6px; color: var(--muted); font-size: 0.95rem; }
+  .tab[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .tab:not([aria-pressed="true"]):hover { background: #e8ebf1; }
+  .list { background: var(--white); border-top: 2px solid var(--navy); }
+  .row { display: grid; grid-template-columns: 92px 1fr auto; gap: 18px; align-items: baseline; padding: 15px 4px; border-bottom: 1px solid var(--line); }
+  .st { font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 7px; }
+  .st::before { content: ""; width: 9px; height: 9px; background: currentColor; display: inline-block; }
+  .st.live { color: var(--live); }
+  .st.draft { color: var(--draft); }
+  .st.scheduled { color: var(--sched); }
+  .st.live::before { border-radius: 50%; }
+  .ttl { font-size: 1.12rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+  a.ttl:hover { text-decoration: underline; }
+  .meta { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+  .side { text-align: right; }
+  .when { color: var(--muted); font-size: 0.88rem; white-space: nowrap; margin-bottom: 6px; }
+  .empty { padding: 36px 4px; color: var(--muted); }
+  .more { margin-top: 20px; text-align: center; }
+
+  /* ---------- Editor ---------- */
+  .edit-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .edit-state { color: var(--muted); font-size: 0.9rem; }
+  .banner { margin: 0 0 16px; padding: 12px 14px; border-left: 4px solid var(--crimson); background: #fdecec; font-size: 0.92rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .info { margin: 0 0 16px; padding: 10px 14px; border-left: 4px solid var(--sched); background: #eaf0fe; font-size: 0.9rem; }
+  .paper { max-width: 760px; }
+  .title-input { width: 100%; border: 0; border-bottom: 2px solid var(--line); background: transparent; padding: 6px 0 12px; font-size: 1.9rem; font-weight: 700; line-height: 1.2; outline: none; border-radius: 0; }
+  .title-input:focus { border-bottom-color: var(--navy); }
+  .title-input::placeholder { color: #9aa3b2; }
+  .field-label { display: block; font-size: 0.9rem; color: var(--muted); margin: 20px 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 4px 14px; font-size: 0.92rem; }
+  .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .chip:not([aria-pressed="true"]):hover { border-color: var(--navy); }
+  .text-input { width: 100%; max-width: 420px; margin-top: 10px; border: 1px solid var(--line); background: var(--white); border-radius: 8px; padding: 8px 12px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 0; padding: 8px 0; position: sticky; top: 0; background: var(--paper); z-index: 5; border-bottom: 1px solid var(--line); }
+  .tb { border: 1px solid var(--line); background: var(--white); border-radius: 6px; padding: 4px 11px; font-size: 0.9rem; }
+  .tb:hover { border-color: var(--navy); }
+  .tb[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .editor { min-height: 52vh; padding: 20px 0 30px; font-size: 1.15rem; line-height: 1.75; outline: none; }
+  .editor:empty::before { content: attr(data-ph); color: #9aa3b2; }
+  .editor p { margin: 0 0 1em; }
+  .editor h2, .editor h3 { line-height: 1.25; margin: 1.3em 0 0.5em; }
+  .editor blockquote { margin: 1em 0; padding: 4px 0 4px 18px; border-left: 4px solid var(--crimson); color: #334155; }
+  .editor img { max-width: 100%; height: auto; display: block; margin: 1em 0; }
+  .editor a { color: var(--crimson); }
+  .source { width: 100%; min-height: 52vh; margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-family: Consolas, 'Courier New', monospace; font-size: 0.85rem; line-height: 1.5; background: var(--white); }
+  .actionbar { position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--line); padding: 12px 0; margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .count { color: var(--muted); font-size: 0.88rem; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .actionbar .msg { flex-basis: 100%; margin: 0; }
+  .msg:empty { display: none; }
+  .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: grid; place-items: center; z-index: 50; padding: 20px; }
+  .modal-box { background: #fff; border-radius: 10px; padding: 22px; max-width: 440px; width: 100%; }
+  .modal-box p { margin: 0 0 18px; white-space: pre-line; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+  .msg { font-size: 0.92rem; min-height: 1.4em; margin: 8px 0 0; }
+  .msg.ok { color: var(--live); }
+  .msg.err { color: var(--crimson); }
+
+    .shell { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+  .nav { background: var(--navy); color: #c8d0dc; padding: 22px 12px; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .nav .wordmark { color: #fff; padding: 0 12px 14px; }
+  .nav .grp { font-size: 0.82rem; color: #8b96a8; padding: 18px 12px 6px; }
+  .nav [data-go] { display: block; width: 100%; text-align: left; background: none; border: 0; color: #c8d0dc; padding: 9px 12px; border-radius: 6px; }
+  .nav [data-go]:hover { background: #1e293b; color: #fff; }
+  .nav [aria-current="page"] { background: #1e293b; color: #fff; box-shadow: inset 3px 0 0 var(--crimson); font-weight: 700; }
+  .nav-user { margin-top: auto; padding: 18px 12px 0; font-size: 0.85rem; color: #8b96a8; display: flex; flex-direction: column; gap: 8px; }
+  .nav-user .btn.ghost { color: #fff; border-color: #334155; }
+  .content { min-width: 0; }
+  .st.soft_trashed { color: var(--muted); }
+  .meta-box { margin-top: 26px; padding-top: 4px; border-top: 2px solid var(--navy); }
+  .text-input.wide { max-width: none; display: block; font-size: 1rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .two .text-input { max-width: none; margin-top: 0; }
+  .rel-sel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .rel-res button { display: block; width: 100%; text-align: left; border: 1px solid var(--line); border-top: 0; background: var(--white); padding: 8px 12px; font-size: 0.95rem; }
+  .rel-res button:hover { background: #eef1f6; }
+  .rel-res { max-width: 560px; }
+  @media (max-width: 820px) {
+    .shell { display: block; }
+    .nav { position: static; height: auto; padding: 14px 12px; }
+    .nav-scroll { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .nav .grp { padding: 6px 8px 0; width: 100%; }
+    .nav [data-go] { width: auto; padding: 6px 12px; border: 1px solid #334155; }
+    .nav-user { flex-direction: row; align-items: center; padding-top: 12px; margin-top: 8px; }
+    .two { grid-template-columns: 1fr; }
+  }
+@media (max-width: 640px) {
+    html { font-size: 17px; }
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    .side { text-align: left; }
+    .bar-user span { display: none; }
+    .title-input { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ Halaman masuk ============ -->
+<section class="gate" id="gate">
+  <div class="gate-box">
+    <div class="wordmark">Cirebon<span>Zone</span></div>
+    <h1>Ruang redaksi</h1>
+    <p>Masuk dengan akun Google yang mengelola blog untuk menulis dan menerbitkan berita.</p>
+    <button class="btn" id="btn-login" type="button">Masuk dengan Google</button>
+    <div class="notice" id="gate-error" hidden></div>
+  </div>
+</section>
+
+<!-- ============ Aplikasi ============ -->
+<div id="app" hidden>
+  <div class="shell">
+  <nav class="nav" id="nav" aria-label="Menu utama">
+    <div class="wordmark">Cirebon<span>Zone</span></div>
+    <div class="nav-scroll">
+      <div class="grp">Editorial</div>
+      <button type="button" data-go="new">Buat artikel</button>
+      <button type="button" data-go="draft">Draft</button>
+      <button type="button" data-go="live">Published</button>
+      <button type="button" data-go="scheduled">Scheduled</button>
+      <button type="button" data-go="trash">Trash</button>
+      <div class="grp">Web management</div>
+      <button type="button" data-go="headline">Edit headline</button>
+      <button type="button" data-go="picks">Edit pilihan editor</button>
+      <div class="grp">Report</div>
+      <button type="button" data-go="report">Laporan artikel</button>
+    </div>
+    <div class="nav-user">
+      <span id="blog-name"></span>
+      <button class="btn ghost small" id="btn-logout" type="button">Keluar</button>
+    </div>
+  </nav>
+  <div class="content">
+
+  <!-- Daftar artikel -->
+  <main id="view-list">
+    <p class="status-line" id="status-line">Menghubungkan ke Blogger...</p>
+    <div class="head">
+      <h1 id="list-title">Published</h1>
+      <button class="btn primary" id="btn-new" type="button">Buat artikel</button>
+    </div>
+        <div class="list" id="list" aria-live="polite"></div>
+    <div class="more"><button class="btn ghost" id="btn-more" type="button" hidden>Muat artikel lebih lama</button></div>
+  </main>
+
+  <!-- Editor -->
+  <main id="view-edit" hidden>
+    <div class="edit-top">
+      <button class="btn ghost" id="btn-back" type="button">Kembali ke daftar</button>
+      <span class="edit-state" id="edit-state"></span>
+    </div>
+
+    <div class="banner" id="auth-banner" hidden>
+      <span>Sesi login habis. Tulisan Anda aman di halaman ini.</span>
+      <button class="btn ghost small" id="btn-relogin" type="button">Masuk ulang</button>
+    </div>
+    <div class="info" id="legacy-info" hidden>Anda mengedit artikel yang sudah ada. Format aslinya dipertahankan apa adanya.</div>
+
+    <div class="paper">
+      <input class="title-input" id="f-title" type="text" placeholder="Judul berita" maxlength="200" autocomplete="off">
+
+      <span class="field-label" id="lbl-label">Rubrik dan wilayah</span>
+      <div class="chips" id="chips" role="group" aria-labelledby="lbl-label"></div>
+      <input class="text-input" id="f-extra" type="text" placeholder="Label lain, pisahkan dengan koma" autocomplete="off">
+
+      <div class="toolbar" id="toolbar" role="toolbar" aria-label="Format tulisan">
+        <button class="tb" type="button" data-cmd="p">Paragraf</button>
+        <button class="tb" type="button" data-cmd="h2">Subjudul</button>
+        <button class="tb" type="button" data-cmd="bold">Tebal</button>
+        <button class="tb" type="button" data-cmd="italic">Miring</button>
+        <button class="tb" type="button" data-cmd="ul">Poin</button>
+        <button class="tb" type="button" data-cmd="ol">Nomor</button>
+        <button class="tb" type="button" data-cmd="quote">Kutipan</button>
+        <button class="tb" type="button" data-cmd="link">Tautan</button>
+        <button class="tb" type="button" data-cmd="unlink">Hapus tautan</button>
+        <button class="tb" type="button" data-cmd="image">Gambar</button>
+        <button class="tb" type="button" data-cmd="nextpage">Halaman baru</button>
+        <button class="tb" type="button" id="btn-source" aria-pressed="false">Kode HTML</button>
+      </div>
+
+      <div class="editor" id="editor" contenteditable="true" data-ph="Tulis berita di sini. Tempel teks dari Word atau WhatsApp juga bisa, formatnya otomatis dirapikan." spellcheck="true"></div>
+      <textarea class="source" id="source" hidden spellcheck="false"></textarea>
+
+      <div class="meta-box">
+        <label class="field-label" for="f-desc">Deskripsi (ringkasan untuk Google, sekitar 150 huruf)</label>
+        <textarea class="text-input wide" id="f-desc" rows="2" maxlength="200"></textarea>
+        <label class="field-label" for="f-keys">Tag keyword (pisahkan dengan koma)</label>
+        <input class="text-input wide" id="f-keys" type="text" autocomplete="off">
+        <div class="two">
+          <div><label class="field-label" for="f-source">Source (sumber berita)</label><input class="text-input" id="f-source" type="text" autocomplete="off"></div>
+          <div><label class="field-label" for="f-author">Author (penulis)</label><input class="text-input" id="f-author" type="text" autocomplete="off"></div>
+        </div>
+        <label class="field-label" for="f-sched">Schedule: tanggal dan jam terbit (kosongkan untuk terbit langsung)</label>
+        <input class="text-input" id="f-sched" type="datetime-local">
+        <button class="btn ghost small" id="btn-clear-sched" type="button" style="margin-left:8px">Hapus jadwal</button>
+        <label class="field-label" for="f-rel-q">Artikel terkait (maksimal 3, cari dari artikel yang sudah terbit)</label>
+        <input class="text-input" id="f-rel-q" type="search" placeholder="Ketik judul artikel" autocomplete="off">
+        <div class="rel-res" id="rel-res"></div>
+        <div class="rel-sel" id="rel-sel"></div>
+      </div>
+
+      <div class="actionbar">
+        <p class="msg" id="msg" role="status"></p>
+        <span class="count" id="count"></span>
+        <div class="actions">
+          <button class="btn ghost" id="btn-draft" type="button">Simpan draf</button>
+          <button class="btn ghost" id="btn-sched" type="button" hidden>Jadwalkan</button>
+          <button class="btn primary" id="btn-publish" type="button">Terbitkan sekarang</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="view-soon" hidden>
+    <div class="head"><h1 id="soon-title"></h1></div>
+    <p class="status-line">Menu ini dikerjakan pada tahap berikutnya.</p>
+  </main>
+  </div>
+</div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal-box" role="dialog" aria-modal="true"><p id="modal-text"></p><div class="modal-actions"><button class="btn ghost" id="modal-no" type="button">Batal</button><button class="btn primary" id="modal-yes" type="button">Ya</button></div></div></div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+(function () {
+  'use strict';
+
+  // ====== PENGATURAN (jangan diubah kecuali blog atau Client ID berganti) ======
+  var CLIENT_ID = '1184537180-l7ihv0t8k7vr8vuslo97pc9kba4kkjei.apps.googleusercontent.com';
+  var BLOG_ID   = '7088446385271397503';
+  var SCOPE     = 'https://www.googleapis.com/auth/blogger';
+  var API       = 'https://www.googleapis.com/blogger/v3';
+  var PRESET_LABELS = ['Berita', 'Cirebon', 'Indramayu', 'Majalengka', 'Kuningan', 'Travel', 'Wisata', 'Kuliner', 'Gaya Hidup', 'Olahraga', 'Otomotif', 'Esai'];
+  var WORDS_PER_PAGE = 300; // sama dengan pembagian halaman di template
+  // ==========================================================================
+
+  var $ = function (id) { return document.getElementById(id); };
+  var tokenClient = null, token = null, tokenExp = 0;
+  var posts = [], nextPageToken = null, current = 'live', relPool = null, relSel = [], filter = 'all';
+  var STATUS_LABEL = { live: 'Terbit', draft: 'Draf', scheduled: 'Terjadwal', soft_trashed: 'Sampah' };
+  var LIST_TITLES = { draft: 'Draft', live: 'Published', scheduled: 'Scheduled', trash: 'Trash' };
+  var SOON_TITLES = { headline: 'Edit headline', picks: 'Edit pilihan editor', report: 'Laporan artikel' };
+
+  // Keadaan editor
+  var post = { id: null, status: 'new', url: '', clean: true };
+  var selectedLabels = [];
+  var dirty = false, busy = false, sourceMode = false, autosaveTimer = null;
+  var AUTOSAVE_KEY = 'cz_autosave_new';
+
+  /* =====================================================================
+     1. TOKEN DAN LOGIN
+     ===================================================================== */
+  function showGateError(msg) { var b = $('gate-error'); b.textContent = msg; b.hidden = !msg; }
+
+  function saveToken(t, expiresIn) {
+    token = t;
+    tokenExp = Date.now() + ((expiresIn || 3600) - 60) * 1000;
+    try { sessionStorage.setItem('cz_token', t); sessionStorage.setItem('cz_exp', String(tokenExp)); } catch (e) {}
+  }
+  function restoreToken() {
+    try {
+      var t = sessionStorage.getItem('cz_token');
+      var exp = parseInt(sessionStorage.getItem('cz_exp') || '0', 10);
+      if (t && Date.now() < exp) { token = t; tokenExp = exp; return true; }
+    } catch (e) {}
+    return false;
+  }
+  function clearToken() {
+    token = null; tokenExp = 0;
+    try { sessionStorage.removeItem('cz_token'); sessionStorage.removeItem('cz_exp'); } catch (e) {}
+  }
+  function tokenValid() { return !!token && Date.now() < tokenExp; }
+
+  function initGoogle() {
+    if (!(window.google && google.accounts && google.accounts.oauth2)) {
+      showGateError('Layanan login Google belum termuat. Periksa koneksi internet, lalu muat ulang halaman.');
+      return false;
+    }
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: CLIENT_ID,
+      scope: SCOPE,
+      callback: function () {},
+      error_callback: function (err) {
+        showGateError('Jendela login tidak dapat dibuka (' + (err && err.type ? err.type : 'error') + '). Izinkan pop-up untuk situs ini, lalu coba lagi.');
+      }
+    });
+    return true;
+  }
+
+  function requestToken(onOk) {
+    if (!tokenClient && !initGoogle()) return;
+    tokenClient.callback = function (resp) {
+      if (resp.error) {
+        showGateError('Login dibatalkan atau ditolak (' + resp.error + '). Pastikan memakai email yang terdaftar sebagai Test user.');
+        return;
+      }
+      saveToken(resp.access_token, parseInt(resp.expires_in, 10) || 3600);
+      showGateError('');
+      if (onOk) onOk();
+    };
+    tokenClient.requestAccessToken({ prompt: '' });
+  }
+
+  function logout() {
+    var t = token;
+    clearToken();
+    posts = []; nextPageToken = null;
+    if (t && window.google && google.accounts && google.accounts.oauth2) {
+      try { google.accounts.oauth2.revoke(t, function () {}); } catch (e) {}
+    }
+    $('app').hidden = true;
+    $('gate').hidden = false;
+  }
+
+  /* =====================================================================
+     2. PANGGILAN KE BLOGGER API
+     ===================================================================== */
+  function api(path, params, opts) {
+    opts = opts || {};
+    var url = API + path;
+    if (params) {
+      var qs = new URLSearchParams();
+      Object.keys(params).forEach(function (k) {
+        [].concat(params[k]).forEach(function (v) { qs.append(k, v); });
+      });
+      url += '?' + qs.toString();
+    }
+    var init = { method: opts.method || 'GET', headers: { Authorization: 'Bearer ' + token } };
+    if (opts.body) {
+      init.headers['Content-Type'] = 'application/json';
+      init.body = JSON.stringify(opts.body);
+    }
+    return fetch(url, init).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = {};
+        try { data = txt ? JSON.parse(txt) : {}; } catch (e) {}
+        if (r.status === 401) {
+          clearToken();
+          var a = new Error('Sesi login habis.');
+          a.auth = true;
+          throw a;
+        }
+        if (!r.ok) {
+          var e = new Error((data && data.error && data.error.message) || ('Kesalahan ' + r.status));
+          e.status = r.status;
+          throw e;
+        }
+        return data;
+      });
+    });
+  }
+
+  function explain(err) {
+    if (err.status === 403) return 'Akses ditolak (403). Pastikan Blogger API sudah Enabled dan akun yang dipakai adalah pengelola blog ini.';
+    if (err.status === 404) return 'Data tidak ditemukan (404).';
+    return 'Gagal: ' + err.message;
+  }
+
+  /* =====================================================================
+     3. DAFTAR ARTIKEL
+     ===================================================================== */
+  function fmt(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }) + ' WIB';
+  }
+
+  function renderList() {
+    var list = $('list');
+    list.textContent = '';
+    var shown = posts;
+    if (!shown.length) {
+      var e = document.createElement('div');
+      e.className = 'empty';
+      e.textContent = 'Belum ada artikel di bagian ini.';
+      list.appendChild(e);
+      return;
+    }
+    shown.forEach(function (p) {
+      var status = p.status.toLowerCase();
+      var row = document.createElement('div');
+      row.className = 'row';
+
+      var st = document.createElement('div');
+      st.className = 'st ' + status;
+      st.textContent = STATUS_LABEL[status] || status;
+      row.appendChild(st);
+
+      var mid = document.createElement('div');
+      var t = document.createElement('div');
+      t.className = 'ttl';
+      t.textContent = p.title || '(Tanpa judul)';
+      mid.appendChild(t);
+      var parts = [];
+      if (p.labels && p.labels.length) parts.push(p.labels.join(', '));
+      if (p.author && p.author.displayName) parts.push(p.author.displayName);
+      if (parts.length) {
+        var meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent = parts.join(' | ');
+        mid.appendChild(meta);
+      }
+      row.appendChild(mid);
+
+      var side = document.createElement('div');
+      side.className = 'side';
+      var when = document.createElement('div');
+      when.className = 'when';
+      when.textContent = fmt(status === 'draft' ? p.updated : (p.published || p.updated));
+      side.appendChild(when);
+      rowActions(side, p, status);
+      row.appendChild(side);
+      list.appendChild(row);
+    });
+  }
+
+  function loadPosts(more) {
+    var params = { status: [current === 'trash' ? 'soft_trashed' : current], maxResults: 20, orderBy: 'updated', fetchBodies: 'false', fetchImages: 'false' };
+    if (more && nextPageToken) params.pageToken = nextPageToken;
+    $('btn-more').disabled = true;
+    return api('/blogs/' + BLOG_ID + '/posts', params).then(function (data) {
+      posts = more ? posts.concat(data.items || []) : (data.items || []);
+      nextPageToken = data.nextPageToken || null;
+      $('btn-more').hidden = !nextPageToken;
+      $('btn-more').disabled = false;
+      renderList();
+    });
+  }
+
+  function handleListError(err) {
+    if (err.auth) { logout(); showGateError('Sesi login berakhir. Silakan masuk lagi.'); return; }
+    $('status-line').textContent = explain(err);
+  }
+
+  function enterApp() {
+    $('gate').hidden = true;
+    $('app').hidden = false;
+    showList();
+    $('status-line').textContent = 'Menghubungkan ke Blogger...';
+    api('/blogs/' + BLOG_ID).then(function (blog) {
+      $('blog-name').textContent = blog.name;
+      var s = $('status-line');
+      s.textContent = '';
+      s.appendChild(document.createTextNode('Terhubung ke '));
+      var b = document.createElement('b'); b.textContent = blog.name; s.appendChild(b);
+      s.appendChild(document.createTextNode(blog.posts && blog.posts.totalItems != null ? ' dengan ' + blog.posts.totalItems + ' artikel terbit.' : '.'));
+      return go('live');
+    }).catch(handleListError);
+  }
+
+  function showList() {
+    $('view-edit').hidden = true;
+    $('view-soon').hidden = true;
+    $('view-list').hidden = false;
+    $('list-title').textContent = LIST_TITLES[current];
+    setActive(current);
+    window.scrollTo(0, 0);
+  }
+
+  /* =====================================================================
+     4. PEMBERSIH FORMAT (untuk artikel baru)
+     Tujuannya: tulisan bersih, tanpa sisa gaya dari Word atau situs lain.
+     ===================================================================== */
+  var KEEP = { P: 1, H2: 1, H3: 1, H4: 1, STRONG: 1, EM: 1, UL: 1, OL: 1, LI: 1, BLOCKQUOTE: 1, A: 1, BR: 1, IMG: 1 };
+  var RENAME = { B: 'STRONG', I: 'EM', H1: 'H2', H5: 'H4', H6: 'H4' };
+  var DROP = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, FORM: 1, INPUT: 1, BUTTON: 1, NOSCRIPT: 1, SVG: 1, TEMPLATE: 1 };
+
+  function hasBlockChild(el) { return !!el.querySelector('p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,div,table,pre'); }
+
+  function cleanInto(src, dest, doc) {
+    Array.prototype.forEach.call(src.childNodes, function (ch) {
+      if (ch.nodeType === 3) { dest.appendChild(doc.createTextNode(ch.nodeValue.replace(/\u00a0/g, ' '))); return; }
+      if (ch.nodeType !== 1) return;
+      var tag = ch.tagName.toUpperCase();
+      if (DROP[tag]) return;
+      if (tag === 'DIV') {
+        if (hasBlockChild(ch)) { cleanInto(ch, dest, doc); }
+        else { var p = doc.createElement('p'); cleanInto(ch, p, doc); dest.appendChild(p); }
+        return;
+      }
+      tag = RENAME[tag] || tag;
+      if (!KEEP[tag]) { cleanInto(ch, dest, doc); return; }
+      var el = doc.createElement(tag.toLowerCase());
+      if (tag === 'A') {
+        var h = ch.getAttribute('href') || '';
+        if (!/^(https?:|mailto:)/i.test(h)) { cleanInto(ch, dest, doc); return; }
+        el.setAttribute('href', h);
+        el.setAttribute('rel', 'noopener');
+      }
+      if (tag === 'IMG') {
+        var s = ch.getAttribute('src') || '';
+        if (!/^https?:/i.test(s)) return;
+        el.setAttribute('src', s);
+        el.setAttribute('alt', ch.getAttribute('alt') || '');
+        dest.appendChild(el);
+        return;
+      }
+      if (tag === 'BR') { dest.appendChild(el); return; }
+      cleanInto(ch, el, doc);
+      dest.appendChild(el);
+    });
+  }
+
+  function sanitize(html) {
+    var doc = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html');
+    var tmp = doc.createElement('div');
+    cleanInto(doc.body, tmp, doc);
+    var out = doc.createElement('div');
+    var run = null;
+    Array.prototype.slice.call(tmp.childNodes).forEach(function (n) {
+      var isBlock = n.nodeType === 1 && /^(P|H2|H3|H4|UL|OL|BLOCKQUOTE)$/.test(n.tagName);
+      if (isBlock) { run = null; out.appendChild(n); return; }
+      if (n.nodeType === 3 && !n.nodeValue.trim() && !run) return;
+      if (!run) { run = doc.createElement('p'); out.appendChild(run); }
+      run.appendChild(n);
+    });
+    Array.prototype.slice.call(out.children).forEach(function (b) {
+      if (!b.textContent.trim() && !b.querySelector('img')) out.removeChild(b);
+    });
+    return out.innerHTML;
+  }
+
+  /* =====================================================================
+     5. EDITOR
+     ===================================================================== */
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function msg(text, kind) {
+    var m = $('msg');
+    m.textContent = text || '';
+    m.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+
+  function currentLabels() {
+    var all = selectedLabels.slice();
+    $('f-extra').value.split(',').forEach(function (x) {
+      x = x.trim();
+      if (x && all.indexOf(x) === -1) all.push(x);
+    });
+    return all;
+  }
+
+  function renderChips() {
+    var box = $('chips');
+    box.textContent = '';
+    PRESET_LABELS.forEach(function (name) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip';
+      c.textContent = name;
+      c.setAttribute('aria-pressed', selectedLabels.indexOf(name) !== -1 ? 'true' : 'false');
+      c.addEventListener('click', function () {
+        var i = selectedLabels.indexOf(name);
+        if (i === -1) selectedLabels.push(name); else selectedLabels.splice(i, 1);
+        c.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
+        markDirty();
+      });
+      box.appendChild(c);
+    });
+  }
+
+  function getHTML() {
+    if (sourceMode) return $('source').value.trim();
+    var raw = $('editor').innerHTML;
+    return post.clean ? sanitize(raw) : raw.trim();
+  }
+
+  function updateCount() {
+    var text = sourceMode ? $('source').value.replace(/<[^>]+>/g, ' ') : $('editor').textContent;
+    var words = text.split(/\s+/).filter(Boolean).length;
+    var pages = Math.max(1, Math.ceil(words / WORDS_PER_PAGE));
+    $('count').textContent = words + ' kata' + (words > WORDS_PER_PAGE ? ', sekitar ' + pages + ' halaman' : '');
+  }
+
+  function updateButtons() {
+    var isLive = post.status === 'live';
+    $('btn-draft').textContent = (post.id && post.status !== 'draft') ? 'Simpan perubahan' : 'Simpan draf';
+    $('btn-publish').hidden = (post.id && post.status !== 'draft');
+    updatePubLabel();
+    var label = { new: 'Artikel baru', draft: 'Draf di Blogger', live: 'Sudah terbit', scheduled: 'Terjadwal' }[post.status] || '';
+    $('edit-state').textContent = label + (dirty ? ' | ada perubahan belum disimpan' : '');
+    $('legacy-info').hidden = post.clean || !post.id;
+    if (isLive && post.url) {
+      // tautan ke artikel terbit ditampilkan di pesan setelah menyimpan
+    }
+  }
+
+  function markDirty() {
+    dirty = true;
+    updateCount();
+    updateButtons();
+    if (!post.id) {
+      clearTimeout(autosaveTimer);
+      autosaveTimer = setTimeout(autosaveLocal, 1500);
+    }
+  }
+
+  function autosaveLocal() {
+    if (post.id) return;
+    var data = { title: $('f-title').value, html: sourceMode ? $('source').value : $('editor').innerHTML, labels: selectedLabels, extra: $('f-extra').value };
+    try {
+      if (data.title.trim() || $('editor').textContent.trim()) localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+  function clearAutosave() { try { localStorage.removeItem(AUTOSAVE_KEY); } catch (e) {} }
+
+  function setSourceMode(on) {
+    if (on === sourceMode) return;
+    if (on) {
+      $('source').value = post.clean ? sanitize($('editor').innerHTML) : $('editor').innerHTML;
+      $('editor').hidden = true;
+      $('source').hidden = false;
+    } else {
+      $('editor').innerHTML = $('source').value;
+      $('source').hidden = true;
+      $('editor').hidden = false;
+    }
+    sourceMode = on;
+    $('btn-source').setAttribute('aria-pressed', on ? 'true' : 'false');
+    updateCount();
+  }
+
+  function resetEditor() {
+    post = { id: null, status: 'new', url: '', clean: true };
+    selectedLabels = [];
+    dirty = false;
+    sourceMode = false;
+    $('f-title').value = '';
+    $('f-extra').value = '';
+    ['f-desc', 'f-keys', 'f-source', 'f-sched', 'f-rel-q'].forEach(function (i) { $(i).value = ''; });
+    $('f-author').value = 'Redaksi';
+    relSel = []; renderRel(); updatePubLabel(); loadRelPool();
+    $('editor').innerHTML = '';
+    $('editor').hidden = false;
+    $('source').hidden = true;
+    $('source').value = '';
+    $('btn-source').setAttribute('aria-pressed', 'false');
+    $('auth-banner').hidden = true;
+    msg('');
+  }
+
+  function openEditor(id) {
+    resetEditor();
+    $('view-list').hidden = true;
+    $('view-soon').hidden = true;
+    $('view-edit').hidden = false;
+    setActive(id ? current : 'new');
+    window.scrollTo(0, 0);
+    try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
+
+    if (!id) {
+      var restored = false;
+      try {
+        var saved = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || 'null');
+        if (saved && (saved.title || saved.html)) {
+          $('f-title').value = saved.title || '';
+          $('editor').innerHTML = saved.html || '';
+          selectedLabels = saved.labels || [];
+          $('f-extra').value = saved.extra || '';
+          restored = true;
+        }
+      } catch (e) {}
+      renderChips();
+      updateCount();
+      updateButtons();
+      if (restored) { dirty = true; updateButtons(); msg('Tulisan terakhir yang belum disimpan dipulihkan dari browser ini.', 'ok'); }
+      $('f-title').focus();
+      return;
+    }
+
+    renderChips();
+    $('edit-state').textContent = 'Memuat artikel...';
+    api('/blogs/' + BLOG_ID + '/posts/' + id).then(function (p) {
+      post = { id: p.id, status: p.status.toLowerCase(), url: p.url || '', clean: false };
+      $('f-title').value = p.title || '';
+      $('editor').innerHTML = unpack(p.content || '');
+      var extra = [];
+      selectedLabels = [];
+      (p.labels || []).forEach(function (l) { if (PRESET_LABELS.indexOf(l) !== -1) selectedLabels.push(l); else extra.push(l); });
+      $('f-extra').value = extra.join(', ');
+      renderChips();
+      dirty = false;
+      updateCount();
+      updateButtons();
+    }).catch(function (err) {
+      if (err.auth) { $('auth-banner').hidden = false; } else { msg(explain(err), 'err'); }
+    });
+  }
+
+  function leaveEditor() {
+    if (dirty && !window.confirm('Ada perubahan yang belum disimpan. Tinggalkan halaman ini?')) return;
+    dirty = false;
+    showList();
+    loadPosts(false).catch(handleListError);
+  }
+
+  function setBusy(on) {
+    busy = on;
+    $('btn-draft').disabled = on;
+    $('btn-publish').disabled = on;
+    $('btn-sched').disabled = on;
+  }
+
+  function save(wantPublish, useSched, confirmed) {
+    if (busy) return;
+    if (!tokenValid()) { $('auth-banner').hidden = false; msg('Sesi login habis. Klik Masuk ulang, lalu simpan lagi.', 'err'); return; }
+    var title = $('f-title').value.trim();
+    var html = getHTML();
+    var plain = html.replace(/<[^>]+>/g, '').trim();
+    if (!title) { msg('Judul belum diisi.', 'err'); $('f-title').focus(); return; }
+    if (plain.length < 30 && !/<img/i.test(html)) { msg('Isi berita masih terlalu pendek.', 'err'); return; }
+    var sched = '';
+    if (wantPublish && useSched) {
+      if (!$('f-sched').value) { msg('Pilih tanggal dan jam jadwal dulu.', 'err'); return; }
+      var dt = new Date($('f-sched').value);
+      if (isNaN(dt) || dt.getTime() < Date.now() + 120000) { msg('Jadwal harus lebih dari 2 menit dari sekarang. Atau klik Hapus jadwal lalu Terbitkan sekarang.', 'err'); return; }
+      sched = dt.toISOString();
+    }
+    if (wantPublish && !confirmed) {
+      ask(sched ? 'Jadwalkan artikel ini terbit pada ' + fmt(sched) + '?' : 'Terbitkan artikel ini sekarang? Artikel akan langsung tayang di CirebonZone.', sched ? 'Ya, jadwalkan' : 'Ya, terbitkan').then(function (ok) { if (ok) save(wantPublish, useSched, true); });
+      return;
+    }
+
+    var body = { kind: 'blogger#post', title: title, content: pack(html), labels: currentLabels() };
+    setBusy(true);
+    msg('Menyimpan...');
+    var pubUrl = function (id) { return '/blogs/' + BLOG_ID + '/posts/' + id + '/publish'; };
+    var request;
+    if (!post.id) {
+      request = api('/blogs/' + BLOG_ID + '/posts', { isDraft: (wantPublish && !sched) ? 'false' : 'true' }, { method: 'POST', body: body }).then(function (saved) {
+        if (wantPublish && sched) return api(pubUrl(saved.id), { publishDate: sched }, { method: 'POST' });
+        return saved;
+      });
+    } else {
+      request = api('/blogs/' + BLOG_ID + '/posts/' + post.id, null, { method: 'PATCH', body: body }).then(function (saved) {
+        if (wantPublish && post.status === 'draft') return api(pubUrl(post.id), sched ? { publishDate: sched } : null, { method: 'POST' });
+        return saved;
+      });
+    }
+    request.then(function (saved) {
+      post.id = saved.id;
+      post.status = (saved.status || 'draft').toLowerCase();
+      post.url = saved.url || post.url;
+      dirty = false;
+      clearAutosave();
+      updateButtons();
+      var m = $('msg');
+      m.className = 'msg ok';
+      m.textContent = '';
+      if (post.status === 'live') {
+        m.appendChild(document.createTextNode(wantPublish ? 'Terbit. ' : 'Perubahan tersimpan. '));
+        var a = document.createElement('a');
+        a.href = post.url; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Lihat artikel';
+        m.appendChild(a);
+      } else {
+        m.textContent = post.status === 'scheduled' ? 'Terjadwal: ' + fmt(sched) + '.' : 'Draf tersimpan di Blogger.';
+      }
+    }).catch(function (err) {
+      if (err.auth) { $('auth-banner').hidden = false; msg('Sesi login habis. Klik Masuk ulang, lalu simpan lagi.', 'err'); }
+      else msg(explain(err), 'err');
+    }).then(function () { setBusy(false); });
+  }
+
+  /* ---------- Toolbar ---------- */
+  function exec(cmd, val) { try { document.execCommand(cmd, false, val || null); } catch (e) {} }
+
+  function runCommand(cmd) {
+    if (sourceMode) return;
+    var ed = $('editor');
+    ed.focus();
+    var sel = window.getSelection();
+    var saved = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+    function restore() { if (saved) { sel.removeAllRanges(); sel.addRange(saved); } }
+
+    switch (cmd) {
+      case 'p': exec('formatBlock', 'p'); break;
+      case 'h2': exec('formatBlock', 'h2'); break;
+      case 'bold': exec('bold'); break;
+      case 'italic': exec('italic'); break;
+      case 'ul': exec('insertUnorderedList'); break;
+      case 'ol': exec('insertOrderedList'); break;
+      case 'quote': exec('formatBlock', 'blockquote'); break;
+      case 'unlink': exec('unlink'); break;
+      case 'link':
+        var url = window.prompt('Alamat tautan (diawali https://):', 'https://');
+        if (url && /^https?:\/\//i.test(url)) { restore(); exec('createLink', url); }
+        break;
+      case 'image':
+        var src = window.prompt('Alamat gambar (diawali https://):', 'https://');
+        if (src && /^https?:\/\//i.test(src)) {
+          var alt = window.prompt('Keterangan gambar (untuk SEO dan pembaca tunanetra):', '') || '';
+          restore();
+          exec('insertHTML', '<img src="' + src.replace(/"/g, '&quot;') + '" alt="' + esc(alt).replace(/"/g, '&quot;') + '">');
+        }
+        break;
+      case 'nextpage':
+        exec('insertHTML', '<p>[nextpage]</p>');
+        break;
+    }
+    markDirty();
+  }
+
+  /* =====================================================================
+     5b. MENU, AKSI DAFTAR, DAN KOLOM TAMBAHAN ARTIKEL
+     ===================================================================== */
+  function setActive(v) {
+    Array.prototype.forEach.call(document.querySelectorAll('#nav [data-go]'), function (b) {
+      if (b.getAttribute('data-go') === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+  }
+
+  function go(view) {
+    if (view === 'new') { openEditor(null); return Promise.resolve(); }
+    $('view-edit').hidden = true;
+    setActive(view);
+    window.scrollTo(0, 0);
+    if (LIST_TITLES[view]) {
+      current = view;
+      $('view-soon').hidden = true;
+      $('view-list').hidden = false;
+      $('list-title').textContent = LIST_TITLES[view];
+      $('list').textContent = '';
+      $('btn-more').hidden = true;
+      return loadPosts(false).catch(handleListError);
+    }
+    $('view-list').hidden = true;
+    $('view-soon').hidden = false;
+    $('soon-title').textContent = SOON_TITLES[view] || '';
+    return Promise.resolve();
+  }
+
+  function ask(text, yes) {
+    return new Promise(function (res) {
+      $('modal-text').textContent = text;
+      $('modal-yes').textContent = yes || 'Ya';
+      $('modal').hidden = false;
+      $('modal-yes').focus();
+      function done(v) { $('modal').hidden = true; $('modal-yes').onclick = null; $('modal-no').onclick = null; res(v); }
+      $('modal-yes').onclick = function () { done(true); };
+      $('modal-no').onclick = function () { done(false); };
+    });
+  }
+
+  function rowActions(side, p, status) {
+    function btn(text, fn) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn ghost small'; b.textContent = text;
+      b.style.marginLeft = '6px';
+      b.addEventListener('click', fn);
+      side.appendChild(b);
+    }
+    if (current === 'trash') { btn('Hapus permanen', function () { removePost(p, false); }); return; }
+    btn('Edit', function () { openEditor(p.id); });
+    if (status === 'live' && p.url) {
+      var a = document.createElement('a');
+      a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'btn ghost small'; a.style.marginLeft = '6px'; a.style.textDecoration = 'none';
+      a.textContent = 'Lihat';
+      side.appendChild(a);
+    }
+    if (status === 'draft') btn('Hapus', function () { removePost(p, false); });
+    else btn('Pindah ke sampah', function () { removePost(p, true); });
+  }
+
+  function removePost(p, trash) {
+    var q = trash ? 'Pindahkan artikel ini ke sampah? Artikel akan hilang dari situs.' : 'Hapus permanen artikel ini? Tindakan ini tidak bisa dibatalkan.';
+    ask(q + '\n\n' + (p.title || ''), trash ? 'Ya, pindahkan' : 'Ya, hapus').then(function (ok) {
+      if (!ok) return;
+      api('/blogs/' + BLOG_ID + '/posts/' + p.id, trash ? { useTrash: 'true' } : null, { method: 'DELETE' })
+        .then(function () { return loadPosts(false); }).catch(handleListError);
+    });
+  }
+
+  // Penulis, sumber, artikel terkait, dan deskripsi disimpan di akhir isi artikel
+  function ea(s) { return esc(s).replace(/"/g, '&quot;'); }
+  function pack(html) {
+    var a = $('f-author').value.trim(), s = $('f-source').value.trim(), out = html;
+    if (relSel.length) out += '<div class="cz-related"><p><strong>Baca juga:</strong></p><ul>' + relSel.map(function (r) { return '<li><a href="' + ea(r.u) + '">' + esc(r.t) + '</a></li>'; }).join('') + '</ul></div>';
+    if (a || s) out += '<p class="cz-credit">' + (a ? 'Penulis: ' + esc(a) : '') + (a && s ? ' | ' : '') + (s ? 'Sumber: ' + esc(s) : '') + '</p>';
+    return out + '<div class="cz-meta" hidden data-author="' + ea(a) + '" data-source="' + ea(s) + '" data-desc="' + ea($('f-desc').value.trim()) + '" data-keys="' + ea($('f-keys').value.trim()) + '"></div>';
+  }
+  function unpack(html) {
+    var doc = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html');
+    var m = doc.querySelector('.cz-meta');
+    if (m) {
+      $('f-author').value = m.getAttribute('data-author') || '';
+      $('f-source').value = m.getAttribute('data-source') || '';
+      $('f-desc').value = m.getAttribute('data-desc') || '';
+      $('f-keys').value = m.getAttribute('data-keys') || '';
+      m.remove();
+    }
+    var c = doc.querySelector('.cz-credit'); if (c) c.remove();
+    relSel = [];
+    var r = doc.querySelector('.cz-related');
+    if (r) { Array.prototype.forEach.call(r.querySelectorAll('a'), function (a) { relSel.push({ t: a.textContent, u: a.getAttribute('href') }); }); r.remove(); }
+    renderRel();
+    return doc.body.innerHTML;
+  }
+
+  function loadRelPool() {
+    if (relPool) return;
+    relPool = [];
+    api('/blogs/' + BLOG_ID + '/posts', { status: 'live', maxResults: 50, fetchBodies: 'false', fetchImages: 'false' }).then(function (d) {
+      relPool = (d.items || []).map(function (x) { return { t: x.title || '', u: x.url }; });
+    }).catch(function () { relPool = null; });
+  }
+  function renderRel() {
+    var box = $('rel-sel'), res = $('rel-res');
+    box.textContent = ''; res.textContent = '';
+    relSel.forEach(function (r, i) {
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'chip'; c.setAttribute('aria-pressed', 'true');
+      c.textContent = r.t + '  \u00d7';
+      c.addEventListener('click', function () { relSel.splice(i, 1); renderRel(); markDirty(); });
+      box.appendChild(c);
+    });
+    var q = $('f-rel-q').value.trim().toLowerCase();
+    if (!q || !relPool || relSel.length >= 3) return;
+    relPool.filter(function (x) { return x.t.toLowerCase().indexOf(q) !== -1 && !relSel.some(function (s) { return s.u === x.u; }); }).slice(0, 6).forEach(function (x) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = x.t;
+      b.addEventListener('click', function () { relSel.push(x); $('f-rel-q').value = ''; renderRel(); markDirty(); });
+      res.appendChild(b);
+    });
+  }
+  function updatePubLabel() { $('btn-sched').hidden = !$('f-sched').value || $('btn-publish').hidden; }
+
+  $('f-rel-q').addEventListener('input', renderRel);
+  $('f-sched').addEventListener('input', function () { updatePubLabel(); markDirty(); });
+  ['f-desc', 'f-keys', 'f-source', 'f-author'].forEach(function (i) { $(i).addEventListener('input', markDirty); });
+  Array.prototype.forEach.call(document.querySelectorAll('#nav [data-go]'), function (b) {
+    b.addEventListener('click', function () {
+      if (!$('view-edit').hidden && dirty && !window.confirm('Ada perubahan yang belum disimpan. Pindah halaman?')) return;
+      dirty = false;
+      go(b.getAttribute('data-go'));
+    });
+  });
+
+  /* =====================================================================
+     6. TOMBOL DAN KEJADIAN
+     ===================================================================== */
+  $('btn-login').addEventListener('click', function () { requestToken(enterApp); });
+  $('btn-logout').addEventListener('click', function () {
+    if (!$('view-edit').hidden && dirty && !window.confirm('Ada perubahan yang belum disimpan. Tetap keluar?')) return;
+    dirty = false;
+    logout();
+  });
+  $('btn-more').addEventListener('click', function () { loadPosts(true).catch(handleListError); });
+  $('btn-new').addEventListener('click', function () { openEditor(null); });
+  $('btn-back').addEventListener('click', leaveEditor);
+  $('btn-draft').addEventListener('click', function () { save(false, false); });
+  $('btn-publish').addEventListener('click', function () { save(true, false); });
+  $('btn-sched').addEventListener('click', function () { save(true, true); });
+  $('btn-clear-sched').addEventListener('click', function () { $('f-sched').value = ''; updatePubLabel(); markDirty(); });
+  $('btn-relogin').addEventListener('click', function () {
+    requestToken(function () { $('auth-banner').hidden = true; msg('Login diperbarui. Silakan simpan lagi.', 'ok'); });
+  });
+  $('btn-source').addEventListener('click', function () { setSourceMode(!sourceMode); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (tab) {
+    tab.addEventListener('click', function () {
+      filter = tab.getAttribute('data-filter');
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (x) {
+        x.setAttribute('aria-pressed', x === tab ? 'true' : 'false');
+      });
+      renderList();
+    });
+  });
+
+  // Tombol toolbar tidak boleh mencuri fokus dari kotak tulis
+  Array.prototype.forEach.call(document.querySelectorAll('#toolbar [data-cmd]'), function (b) {
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function () { runCommand(b.getAttribute('data-cmd')); });
+  });
+
+  $('f-title').addEventListener('input', markDirty);
+  $('f-extra').addEventListener('input', markDirty);
+  $('editor').addEventListener('input', markDirty);
+  $('source').addEventListener('input', markDirty);
+
+  // Tempel sebagai teks biasa: tiap baris menjadi satu paragraf, sisa format Word dibuang
+  $('editor').addEventListener('paste', function (e) {
+    var cd = e.clipboardData || window.clipboardData;
+    if (!cd) return;
+    var text = cd.getData('text/plain');
+    if (!text) return;
+    e.preventDefault();
+    var paras = text.replace(/\r/g, '').split(/\n+/).map(function (t) { return t.trim(); }).filter(Boolean);
+    if (paras.length <= 1) { exec('insertText', paras[0] || ''); }
+    else { exec('insertHTML', paras.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('')); }
+    markDirty();
+  });
+
+  window.addEventListener('beforeunload', function (e) {
+    if (dirty && !$('view-edit').hidden) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  // Jika sesi masih berlaku (halaman dimuat ulang), langsung masuk
+  if (restoreToken()) enterApp();
+})();
+</script>
+</body>
+</html>
